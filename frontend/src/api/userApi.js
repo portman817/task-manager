@@ -58,10 +58,17 @@ const currentUserChangePassword = async (oldPassword, newPassword)=>{
     })
     if(!response.ok) {
         console.log("Password change failed")
-        return false
+        return {
+            ok: response.ok,
+            status: response.status,
+            data: null
+        }
     }
-
-        return true
+    return {
+        ok: response.ok,
+        status: response.status,
+        data: null
+    }
     }
 
 export {getCurrentUser, currentUserUpdateUsername, currentUserChangePassword}

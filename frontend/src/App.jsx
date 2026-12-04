@@ -7,6 +7,7 @@ import {deleteTask, getTasks, createTask, editTask} from "./api/taskApi.js";
 import {getCurrentUser} from "./api/userApi.js";
 import RegisterForm from "./components/RegisterForm.jsx";
 import Welcome from "./components/Welcome.jsx";
+import {currentUserChangePassword} from "./api/userApi.js";
 import {Routes, Route, Navigate, Link, useLocation} from "react-router-dom";
 import AdminPanel from "./pages/AdminPanel.jsx";
 
@@ -95,6 +96,25 @@ const updateTask = async (updatedTask, id)=>{
     if(!result.ok) return
     setTasks(prev =>prev.map(task => task.taskId === result.data.taskId ? result.data: task))
 }
+const updatePassword = async (oldPassword, newPassword) =>{
+    try {
+        const result = await currentUserChangePassword(oldPassword, newPassword)
+        if(result.status===401){
+            handleLogout()
+            return false
+        }
+        if(!result.ok) {
+            console.log("Password change failed")
+            return false
+        }
+        return true
+    }
+    catch (error) {
+        console.error("Change password failed", error)
+        return
+    }
+
+}
 const updateUsername =(updatedUser)=>{
     setCurrentUser(updatedUser)
     }
@@ -142,7 +162,7 @@ const showRegisterForm= ()=>{
           <Route path="/" element={
                               <>
                                   <Header appName={appName} />
-                                  {loggedIn && currentUser ? (<Welcome username = {currentUser.username} role={currentUser.role} onUpdate={updateUsername} onLogout={handleLogout}/>): "Sign in."}
+                                  {loggedIn && currentUser ? (<Welcome username = {currentUser.username} role={currentUser.role} onUpdate={updateUsername} onLogout={handleLogout} onPasswordChange={updatePassword}/>): "Sign in."}
                                   {loggedIn && currentUser?.role==="ADMIN" && <Link to="/admin">Open Admin Panel</Link>
                                   }
                                   {!loggedIn && isRegistered && <><LoginForm onLogin={handleLogin}  /><br/>

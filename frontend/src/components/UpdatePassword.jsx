@@ -1,23 +1,29 @@
-import {currentUserChangePassword} from "../api/userApi.js";
 import {useState} from "react";
 
-function UpdatePassword({onClose}) {
+function UpdatePassword({onClose, onSubmit}) {
     const [oldPassword, setOldPassword] = useState("")
     const [newPassword, setNewPassword] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const handleSubmit = async (event)=>{
         event.preventDefault()
         if(oldPassword === newPassword) {
             alert("The old and new passwords must be different.")
             return
         }
-        const success = await currentUserChangePassword(oldPassword, newPassword)
-        if(!success) {
-            alert("Password change failed")
-            return
+        setIsSubmitting(true)
+        try {
+            const success = await onSubmit(oldPassword, newPassword)
+            if(!success) {
+                alert("Password change failed")
+                return
+            }
+            alert("PASSWORD CHANGED")
+            onClose() 
         }
-        alert("PASSWORD CHANGED")
-        console.log("PASSWORD CHANGED - CLOSING")
-        onClose()
+        finally {
+            setIsSubmitting(false)
+        }
+        
     }
     return(
         <form onSubmit={handleSubmit}>
@@ -25,7 +31,7 @@ function UpdatePassword({onClose}) {
             <input required type="password" value={oldPassword} onChange={event => (setOldPassword(event.target.value))}/>
             <label>New password</label>
             <input required type="password" value={newPassword} onChange={event => (setNewPassword(event.target.value))}/>
-            <button type="submit">Save</button>
+            <button type="submit" disabled={isSubmitting}>Save</button>
             <button type="button" onClick={onClose}>Close</button>
         </form>
     )
