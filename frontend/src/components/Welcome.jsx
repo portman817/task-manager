@@ -2,7 +2,7 @@ import {useState} from "react";
 import UpdatePassword from "./UpdatePassword.jsx";
 import UpdateUsername from "./UpdateUsername.jsx";
 
-function Welcome({username, role, onUpdate, onLogout, onPasswordChange}) {
+function Welcome({username, role, onUpdateUsername, onLogout, onPasswordChange}) {
     const [showUpdateUsername, setShowUpdateUsername] = useState(false)
     const [showUpdatePassword, setShowUpdatePassword] = useState(false)
     const handleShowUpdateUsername = ()=>{
@@ -28,7 +28,7 @@ function Welcome({username, role, onUpdate, onLogout, onPasswordChange}) {
 
             {showUpdateUsername &&
 
-                <UpdateUsername currentUsername={username} onUpdate={onUpdate} onClose={closeUpdateUsername} onLogout={onLogout} />
+                <UpdateUsername currentUsername={username} onUpdate={onUpdateUsername} onClose={closeUpdateUsername} onLogout={onLogout} />
             }
             {showUpdatePassword &&
                 <UpdatePassword onClose={closeUpdatePassword} onSubmit={onPasswordChange}/>

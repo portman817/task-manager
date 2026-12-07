@@ -7,7 +7,7 @@ import {deleteTask, getTasks, createTask, editTask} from "./api/taskApi.js";
 import {getCurrentUser} from "./api/userApi.js";
 import RegisterForm from "./components/RegisterForm.jsx";
 import Welcome from "./components/Welcome.jsx";
-import {currentUserChangePassword} from "./api/userApi.js";
+import {currentUserChangePassword, currentUserUpdateUsername} from "./api/userApi.js";
 import {Routes, Route, Navigate, Link, useLocation} from "react-router-dom";
 import AdminPanel from "./pages/AdminPanel.jsx";
 
@@ -111,13 +111,28 @@ const updatePassword = async (oldPassword, newPassword) =>{
     }
     catch (error) {
         console.error("Change password failed", error)
-        return
+        return false
     }
 
 }
-const updateUsername =(updatedUser)=>{
-    setCurrentUser(updatedUser)
+const updateUsername = async (username)=>{
+    try {
+        const result = await currentUserUpdateUsername(username)
+        if(result.status===401){
+            handleLogout()
+            return false
+        }
+        if(!result.ok){
+            console.log("Username change failed")
+            return false
+        }
+        return true
     }
+    catch (error) {
+        console.error("Username change failed", error)
+        return false
+    }
+}
 const handleLogin = () =>{
 
     setLoggedIn(true)
@@ -162,7 +177,7 @@ const showRegisterForm= ()=>{
           <Route path="/" element={
                               <>
                                   <Header appName={appName} />
-                                  {loggedIn && currentUser ? (<Welcome username = {currentUser.username} role={currentUser.role} onUpdate={updateUsername} onLogout={handleLogout} onPasswordChange={updatePassword}/>): "Sign in."}
+                                  {loggedIn && currentUser ? (<Welcome username = {currentUser.username} role={currentUser.role} onUpdateUsername={updateUsername} onLogout={handleLogout} onPasswordChange={updatePassword}/>): "Sign in."}
                                   {loggedIn && currentUser?.role==="ADMIN" && <Link to="/admin">Open Admin Panel</Link>
                                   }
                                   {!loggedIn && isRegistered && <><LoginForm onLogin={handleLogin}  /><br/>
