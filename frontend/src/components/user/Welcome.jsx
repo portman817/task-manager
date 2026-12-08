@@ -1,6 +1,6 @@
 import {useState} from "react";
-import UpdatePassword from "./UpdatePassword.jsx";
-import UpdateUsername from "./UpdateUsername.jsx";
+import UpdatePasswordForm from "./UpdatePasswordForm.jsx";
+import UpdateUsernameForm from "./UpdateUsernameForm.jsx";
 
 function Welcome({username, role, onUpdateUsername, onLogout, onPasswordChange}) {
     const [showUpdateUsername, setShowUpdateUsername] = useState(false)
@@ -28,10 +28,10 @@ function Welcome({username, role, onUpdateUsername, onLogout, onPasswordChange})
 
             {showUpdateUsername &&
 
-                <UpdateUsername currentUsername={username} onUpdate={onUpdateUsername} onClose={closeUpdateUsername} onLogout={onLogout} />
+                <UpdateUsernameForm currentUsername={username} onUpdate={onUpdateUsername} onClose={closeUpdateUsername} onLogout={onLogout} />
             }
             {showUpdatePassword &&
-                <UpdatePassword onClose={closeUpdatePassword} onSubmit={onPasswordChange}/>
+                <UpdatePasswordForm onClose={closeUpdatePassword} onSubmit={onPasswordChange}/>
             }
             {role && (
                 <div>

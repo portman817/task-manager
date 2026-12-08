@@ -64,6 +64,7 @@ The application allows users to manage their personal tasks and administrators t
 - Delete tasks
 - Update task status
 - Update username
+- Change password
 - Automatic task list refresh when returning to the user panel
 
 #### Admin Panel
@@ -82,19 +83,37 @@ The application allows users to manage their personal tasks and administrators t
 ## Project Structure
 
     Task-Manager/
-    ├── src/                  # Spring Boot backend
-    ├── frontend/             # React frontend
+    ├── src/                         # Spring Boot backend
+    ├── frontend/                    # React frontend
     │   ├── src/
-    │   │   ├── api/          # API request functions
-    │   │   ├── components/   # Reusable React components
-    │   │   ├── constants/    # Application constants
-    │   │   ├── pages/        # Application pages
-    │   │   └── App.jsx       # Main application component
+    │   │   ├── api/                 # API request functions
+    │   │   ├── components/
+    │   │   │   ├── admin/           # Administrative components
+    │   │   │   │   ├── CreateUserForm.jsx
+    │   │   │   │   ├── ChangeUserPasswordForm.jsx
+    │   │   │   │   ├── EditUserForm.jsx
+    │   │   │   │   └── UsersList.jsx
+    │   │   │   ├── auth/            # Authentication components
+    │   │   │   │   ├── LoginForm.jsx
+    │   │   │   │   └── RegisterForm.jsx
+    │   │   │   ├── task/            # Shared task components
+    │   │   │   │   ├── CreateTaskForm.jsx
+    │   │   │   │   ├── EditTaskForm.jsx
+    │   │   │   │   └── TaskItem.jsx
+    │   │   │   └── user/            # Current user components
+    │   │   │       ├── ChangePasswordForm.jsx
+    │   │   │       ├── UpdateUsernameForm.jsx
+    │   │   │       └── Welcome.jsx
+    │   │   ├── constants/           # Application constants
+    │   │   ├── pages/               # Application pages
+    │   │   └── App.jsx              # Main application component
     │   └── package.json
     ├── pom.xml
     ├── Dockerfile
     ├── docker-compose.yml
     └── README.md
+
+Frontend components are organized by feature and responsibility. Task components are shared between the user and admin panels to avoid code duplication.
 
 ## Getting Started
 
@@ -163,7 +182,13 @@ Protected endpoints require a valid JWT token.
 
 The core backend and frontend functionality has been implemented.
 
-The project is currently entering the refactoring and optimization phase.
+The project is currently undergoing refactoring focused on code quality, consistent naming conventions, separation of responsibilities, and API request standardization.
+
+Frontend components are organized into feature-based directories.
+
+All form components disable submit buttons while asynchronous requests are in progress to prevent duplicate submissions.
+
+The next development steps include completing the API layer refactoring, improving error handling, enhancing the user interface, and reviewing backend dependencies for security vulnerabilities.
 
 ## Roadmap
 
@@ -171,15 +196,22 @@ The project is currently entering the refactoring and optimization phase.
 - [x] JWT authentication and authorization
 - [x] User registration and login
 - [x] User task management
+- [x] Current user profile management
 - [x] Admin panel
 - [x] Administrative user management
 - [x] Administrative task management
 - [x] Task reassignment
+- [x] Feature-based component organization
+- [x] Prevention of duplicate form submissions
+- [x] Component naming standardization
 - [ ] API layer refactoring and standardization
 - [ ] React component refactoring
+- [ ] Separation of API calls from form components
 - [ ] Improved error handling
 - [ ] Loading states and user feedback
 - [ ] UI/UX improvements
+- [ ] Backend dependency and security review
+- [ ] Dependency updates
 - [ ] Final integration testing
 
 ## Project Purpose

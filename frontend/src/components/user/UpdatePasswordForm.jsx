@@ -1,11 +1,12 @@
 import {useState} from "react";
 
-function UpdatePassword({onClose, onSubmit}) {
+function UpdatePasswordForm({onClose, onSubmit}) {
     const [oldPassword, setOldPassword] = useState("")
     const [newPassword, setNewPassword] = useState("")
     const [isSubmitting, setIsSubmitting] = useState(false)
     const handleSubmit = async (event)=>{
         event.preventDefault()
+        if(isSubmitting) return
         if(oldPassword === newPassword) {
             alert("The old and new passwords must be different.")
             return
@@ -36,4 +37,4 @@ function UpdatePassword({onClose, onSubmit}) {
         </form>
     )
 }
-export default UpdatePassword
+export default UpdatePasswordForm

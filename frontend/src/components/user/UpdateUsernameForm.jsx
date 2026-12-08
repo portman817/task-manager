@@ -1,11 +1,12 @@
 import {useState} from "react"
 
-function UpdateUsername({currentUsername, onUpdate, onClose, onLogout}) {
+function UpdateUsernameForm({currentUsername, onUpdate, onClose, onLogout}) {
     const [newUsername, setNewUserName] = useState("")
     const [error, setError] = useState("")
     const [isSubmitting, setIsSubmitting] = useState(false)
     const handleSubmit = async (event) => {
-      event.preventDefault()
+        event.preventDefault()
+        if(isSubmitting) return
         if (currentUsername === newUsername){
             setError("The new username must be different from the current username.")
             return
@@ -34,4 +35,4 @@ function UpdateUsername({currentUsername, onUpdate, onClose, onLogout}) {
             <button type="button" onClick={onClose}>Close</button>
         </form>)
 }
-export default UpdateUsername
+export default UpdateUsernameForm

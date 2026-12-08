@@ -1,12 +1,12 @@
 import './App.css'
 import {useEffect, useState} from 'react'
-import LoginForm from "./components/LoginForm.jsx";
-import Task from "./components/Task.jsx";
-import AddTask from "./components/AddTask.jsx";
+import LoginForm from "./components/auth/LoginForm.jsx";
+import TaskItem from "./components/task/TaskItem.jsx";
+import AddTaskForm from "./components/task/AddTaskForm.jsx";
 import {deleteTask, getTasks, createTask, editTask} from "./api/taskApi.js";
 import {getCurrentUser} from "./api/userApi.js";
-import RegisterForm from "./components/RegisterForm.jsx";
-import Welcome from "./components/Welcome.jsx";
+import RegisterForm from "./components/auth/RegisterForm.jsx";
+import Welcome from "./components/user/Welcome.jsx";
 import {currentUserChangePassword, currentUserUpdateUsername} from "./api/userApi.js";
 import {Routes, Route, Navigate, Link, useLocation} from "react-router-dom";
 import AdminPanel from "./pages/AdminPanel.jsx";
@@ -86,7 +86,7 @@ function App() {
         loadTasks()
 
     }, [loggedIn, location.pathname])
-const appName = "Task Manager";
+const appName = "TaskItem Manager";
 const updateTask = async (updatedTask, id)=>{
     const result = await editTask(updatedTask, id)
     if(result.status===401){
@@ -155,7 +155,7 @@ try {
     return true
 }
 catch (error){
-    console.error("Task creating is failed", error)
+    console.error("TaskItem creating is failed", error)
     return false
 }
 
@@ -189,7 +189,7 @@ const showRegisterForm= ()=>{
                                   {tasks.length!==0 && loggedIn ?(
                                       <ul>
                                           { tasks.map(task =>
-                                              <Task
+                                              <TaskItem
                                                   key={task.taskId}
                                                   task={task}
                                                   onDelete={handleDeleteTask}   onUpdate={updateTask}/>
@@ -199,7 +199,7 @@ const showRegisterForm= ()=>{
                                   )}
                                   {loggedIn && (<div><button onClick={handelShowAddTask}>New Task</button></div>)}
 
-                                  {loggedIn && showAddTask && (<AddTask onSubmit={handleSubmit} onClose={closeAddTask}  />)}
+                                  {loggedIn && showAddTask && (<AddTaskForm onSubmit={handleSubmit} onClose={closeAddTask}  />)}
 
                               </>
 

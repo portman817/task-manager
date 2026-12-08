@@ -1,8 +1,8 @@
 import {getAllUsers, deleteUser, createUser, updateUser, changePassword, getTasksByUserId, createTask, deleteTask, editTask} from "../api/adminApi.js";
 import {useState} from "react";
 import {Link} from "react-router-dom";
-import UsersList from "../components/UsersList.jsx";
-import CreateUserForm from "../components/CreateUserForm.jsx"
+import UsersList from "../components/admin/UsersList.jsx";
+import CreateUserForm from "../components/admin/CreateUserForm.jsx"
 
 function AdminPanel({currentUserId, onLogout, currentUserRole}){
     const [users, setUsers] = useState([])

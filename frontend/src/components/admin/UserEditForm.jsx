@@ -1,15 +1,23 @@
 import {useState} from "react"
-import USER_ROLES from "../constants/userRoles.js"
+import USER_ROLES from "../../constants/userRoles.js"
 function UserEditForm({userId, onEdit, onClose, userUsername, userRole, currentUserId, onLogout}){
     const [username, setUsername] = useState(userUsername)
     const [role, setRole] = useState(userRole)
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const handleSubmit = async (event)=>{
         event.preventDefault()
+        if(isSubmitting) return
         if(username.trim()==="" && (role==="" || role===null)) return
-        const userData = {username, role}
-        onEdit(userId, userData)
-        if (userId===currentUserId) onLogout()
-        onClose()
+        setIsSubmitting(true)
+        try {
+            const userData = {username, role}
+            onEdit(userId, userData)
+            if (userId===currentUserId) onLogout()
+            onClose()
+        }
+       finally {
+            setIsSubmitting(false)
+        }
 
     }
     return(
@@ -21,7 +29,7 @@ function UserEditForm({userId, onEdit, onClose, userUsername, userRole, currentU
             <select value={role} disabled={currentUserId===userId} onChange={event => (setRole(event.target.value))}>
                 {Object.entries(USER_ROLES).map(([value, label])=><option key={value} value={value}>{label}</option>)}
             </select>
-            <button type="subtim">Save</button>
+            <button type="subtim" disabled={isSubmitting}>Save</button>
             <button type="button" onClick={onClose}>Close</button>
         </form>
     )

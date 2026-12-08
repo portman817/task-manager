@@ -1,8 +1,8 @@
 import {useState} from "react";
 import UserEditForm from "./UserEditForm.jsx";
-import Task from "./Task.jsx";
 import PasswordChangeForm from "./PasswordChangeForm.jsx";
-import AddTask from "./AddTask.jsx";
+import AddTaskForm from "../task/AddTaskForm.jsx";
+import TaskItem from "../task/TaskItem.jsx";
 function UsersList({users, onDelete, onClose, currentId, onEdit, onChangePassword, onLogout, onShowTasksByUserId, onCreateTask, onDeleteTask, currentUserRole, onEditTask}){
     const [selectedUserId, setSelectedUserId] = useState(null)
     const [selectEditingUserId, setSelectEditingUserId] = useState(null)
@@ -72,9 +72,9 @@ function UsersList({users, onDelete, onClose, currentId, onEdit, onChangePasswor
                         <button onClick={() =>handleShowTasksByUserId(user.id)}>Show tasks</button>
                         {selectShowTasksUserId && (
                             <>
-                                {tasks.length !== 0 ? (<ul>{tasks.map(task => (<Task key={task.taskId} task={task} onDelete={handleDeleteTask} currentUserRole={currentUserRole} onUpdate={handleEditTask} availableUsers={currentUserRole==="ADMIN" ? availableUsers: null} />))}</ul>) : (<p>This user has no tasks.</p>)}
+                                {tasks.length !== 0 ? (<ul>{tasks.map(task => (<TaskItem key={task.taskId} task={task} onDelete={handleDeleteTask} currentUserRole={currentUserRole} onUpdate={handleEditTask} availableUsers={currentUserRole==="ADMIN" ? availableUsers: null} />))}</ul>) : (<p>This user has no tasks.</p>)}
                                 <button onClick={() => showCreateTask(user.id)}>Create Task</button>
-                                {selectCreateTaskUserId && <AddTask onSubmit={createTask} userId={currentUserRole==="ADMIN" ? user.id: null} onClose={closeCreateTask} />}
+                                {selectCreateTaskUserId && <AddTaskForm onSubmit={createTask} userId={currentUserRole==="ADMIN" ? user.id: null} onClose={closeCreateTask} />}
                                 <button onClick={closeShowTasksByUserId}>Close tasks</button>
                             </>
                         )}
