@@ -12,7 +12,7 @@ function RegisterForm({onClose, onRegister}){
         try{
             const success = await onRegister(username, password)
             if(!success) return
-            console.log("Registration successful")
+            alert(`Registration user with username: ${username} is successful`)
             onClose()
         }
         finally {

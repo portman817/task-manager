@@ -28,8 +28,16 @@ const registerUser = async (username, password)=>{
     })
     if(!response.ok){
         console.log("Register failed")
-        return false
+        return {
+            ok: response.ok,
+            status: response.status,
+            data: null
+        }
     }
-    return true
+     return {
+        ok: response.ok,
+        status: response.status,
+        data: null
+    }
 }
 export {logIn, registerUser}
