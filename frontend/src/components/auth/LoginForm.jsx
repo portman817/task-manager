@@ -1,5 +1,4 @@
 import {useState} from "react";
-import {logIn} from "../../api/authApi.js"
 
 function LoginForm({onLogin}) {
     const [username, setUsername] = useState("");
@@ -8,12 +7,11 @@ function LoginForm({onLogin}) {
     const handleSubmit = async (event) => {
         event.preventDefault()
         if(isSubmitting) return
+        if(username==="" || password==="") return
         setIsSubmitting(true)
         try {
-            const result = await logIn(username, password)
-            if(!result.ok) return
-            localStorage.setItem("token", result.data.token)
-            onLogin()
+            const success = await onLogin(username, password)
+            if(!success) return
         }
         finally {
             setIsSubmitting(false)

@@ -42,9 +42,8 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
                 return
             }
             if(!result.ok) return
-
             setUsers(prev =>prev.filter(user =>user.id !== id))
-            console.log("User deleted successefully")
+            alert(`User with id ${id} successfully deleted`)
         }
         catch (error){
             console.error("User delete failed", error)
@@ -58,7 +57,7 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
                 onLogout()
                 return false
             }
-            if(!result.ok) return
+            if(!result.ok) return false
             if(users.length>0){
                 setUsers(prev =>[...prev, result.data])
             }
@@ -77,14 +76,15 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
             const result = await updateUser(id, userData)
             if(result.status===401){
                 onLogout()
-                return
+                return false
             }
-            if(!result.ok) return
-            setUsers(prev =>prev.filter(user =>user.id !== id))
-            setUsers(prev =>[...prev, result.data])
+            if(!result.ok) return false
+            setUsers(prev => prev.map(user => user.id === id ? result.data : user))
+            return true
         }
         catch (error) {
             console.error("User update failed", error)
+            return false
         }
 
         }
@@ -108,13 +108,14 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
             const result = await getTasksByUserId(userId)
             if(result.status ===401){
                 onLogout()
-                return
+                return null
             }
-            if(!result.ok) return
+            if(!result.ok) return null
             return result.data
         }
         catch (error) {
             console.error("Loading tasks failed", error)
+            return null
         }
     }
     const handleCreateTask = async (taskData)=>{
@@ -122,13 +123,14 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
            const result = await createTask(taskData)
             if(result.status===401){
                 onLogout()
-                return
+                return null
             }
-            if(!result.ok) return
+            if(!result.ok) return null
             return result.data
         }
         catch (error) {
             console.error("Create task failed", error)
+            return null
         }
     }
     const handleDeleteTask = async (id)=>{
@@ -151,13 +153,14 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
             const result = await editTask(taskData, id)
             if(result.status===401){
                 onLogout()
-                return
+                return null
             }
-            if(!result.ok) return
+            if(!result.ok) return null
             return result.data
         }
         catch (error) {
             console.error("Editing task failed", error)
+            return null
         }
     }
     const closeUsersList =()=>

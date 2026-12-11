@@ -10,6 +10,7 @@ import Welcome from "./components/user/Welcome.jsx";
 import {currentUserChangePassword, currentUserUpdateUsername} from "./api/userApi.js";
 import {Routes, Route, Navigate, Link, useLocation} from "react-router-dom";
 import AdminPanel from "./pages/AdminPanel.jsx";
+import {logIn, registerUser} from "./api/authApi.js"
 
 function Header({appName}) {
    return(
@@ -133,10 +134,31 @@ const updateUsername = async (username)=>{
         return false
     }
 }
-const handleLogin = () =>{
+const handleLogin = async (username, password) =>{
+    try {
+        const result = await logIn(username, password)
+        if(!result.ok) return false
+        localStorage.setItem("token", result.data.token)
+        setLoggedIn(true)
+        setUserLoading(true)
+        return true
+    }
+    catch (error) {
+        console.error("Login failed", error)
+        return false
+    }
 
-    setLoggedIn(true)
-    setUserLoading(true)
+}
+const handleRegister = async (username, password)=>{
+    try {
+        const result = await registerUser(username, password)
+        if(!result.ok) return false
+        return true
+    }
+    catch (error){
+        console.error("User register failed", error)
+        return false
+    }
 }
 const handleDeleteTask = async (id)=>{
     const success = await deleteTask(id)
@@ -183,7 +205,7 @@ const showRegisterForm= ()=>{
                                   {!loggedIn && isRegistered && <><LoginForm onLogin={handleLogin}  /><br/>
                                       <button type="button" onClick={showRegisterForm}>Register</button>
                                   </> }
-                                  {!loggedIn && !isRegistered && <RegisterForm onClose={closeRegisterFOrm} />}
+                                  {!loggedIn && !isRegistered && <RegisterForm onClose={closeRegisterFOrm} onRegister={handleRegister} />}
                                   {loggedIn && <Logout onLogout={handleLogout}/>}
                                   <p>{loggedIn ? "Logged in" : "Not Logged in"}</p>
                                   {tasks.length!==0 && loggedIn ?(

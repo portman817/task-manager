@@ -1,18 +1,18 @@
-import {registerUser} from "../../api/authApi.js";
 import {useState} from "react";
 
-function RegisterForm({onClose}){
+function RegisterForm({onClose, onRegister}){
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
     const [isSubmitting, setIsSubmitting] = useState(false)
     const handleSubmit = async (event)=>{
         event.preventDefault()
         if(isSubmitting) return
+        if(username==="" || password==="") return
         setIsSubmitting(true)
         try{
-            const success = await registerUser(username, password)
+            const success = await onRegister(username, password)
             if(!success) return
-            console.log("Register is Successfully")
+            console.log("Registration successful")
             onClose()
         }
         finally {
