@@ -206,7 +206,8 @@ The next development steps include completing the API layer refactoring, improvi
 - [x] Component naming standardization
 - [x] API layer refactoring and standardization
 - [x] Separation of API calls from form components
-- [ ] React component refactoring
+- [x] JSDoc documentation and type annotations
+- [x] React component refactoring
 - [ ] Improved error handling
 - [ ] Loading states and user feedback
 - [ ] UI/UX improvements

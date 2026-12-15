@@ -1,3 +1,33 @@
+/**
+ * @typedef {Object} User
+ * @property {number} id
+ * @property {string} username
+ * @property {string} role
+ * @property {string} createdAt
+ */
+/**
+ * @typedef {Object} Task
+ * @property {number} taskId
+ * @property {string} title
+ * @property {string} description
+ * @property {string} status
+ * @property {string} createdAt
+ * @property {string} updatedAt
+ * @property {User} owner
+ */
+/**
+ * @typedef {Object} TaskResponse
+ * @property {boolean} ok
+ * @property {number} status
+ * @property {Task|null} data
+ */
+/**
+ * @typedef {Object} UpdatedTaskFields
+ * @property {string} [title]
+ * @property {string} [description]
+ * @property {string} [taskStatus]
+ */
+
 const deleteTask = async (id)=>{
     const token = localStorage.getItem("token")
     const response = await fetch(`http://localhost:8080/users/me/tasks/${id}`,{
@@ -7,9 +37,15 @@ const deleteTask = async (id)=>{
     })
     if(!response.ok){
         console.log("Failed delete")
-        return false
+        return{
+            ok: response.ok,
+            status: response.status,
+            data: null}
     }
-    return true
+    return{
+        ok: response.ok,
+        status: response.status,
+        data: null}
 }
 const getTasks = async ()=>{
     const token = localStorage.getItem("token")
@@ -60,6 +96,11 @@ const createTask = async (taskData)=>{
     }
 
 }
+/**
+ * @param {UpdatedTaskFields} updatedTaskFields
+ * @param {number} taskId
+ * @returns {Promise<TaskResponse>}
+ */
 const editTask = async (updatedTaskFields, taskId)=>{
     const token = localStorage.getItem("token")
     const response = await fetch(`http://localhost:8080/users/me/tasks/${taskId}`,{

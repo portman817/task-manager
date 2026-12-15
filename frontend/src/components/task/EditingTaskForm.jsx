@@ -1,6 +1,28 @@
 import {useState} from "react";
 import TASK_STATUSES from "../../constants/taskStatuses.js"
 
+/**
+ * @typedef {Object} User
+ * @property {number} id
+ * @property {string} username
+ * @property {string} role
+ * @property {string} createdAt
+ */
+/**
+ * @typedef {Object} Task
+ * @property {number} taskId
+ * @property {string} title
+ * @property {string} description
+ * @property {string} status
+ * @property {string} createdAt
+ * @property {string} updatedAt
+ * @property {User} owner
+ */
+/**
+ * @param {Object} props
+ * @param {Task} props.task
+ */
+
 function EditingTaskForm({task, onClose, onUpdate, availableUsers, currentUserRole}){
     const [editTitle, setEditTitle] = useState(task.title)
     const [editDescription, setEditDescription] = useState(task.description)
@@ -18,9 +40,8 @@ function EditingTaskForm({task, onClose, onUpdate, availableUsers, currentUserRo
         if(Object.keys(updatedTaskFields).length===0) return
         setIsSubmitting(true)
         try {
-
-            const data = await onUpdate(updatedTaskFields, task.taskId)
-            if(data===null) return
+            const success = await onUpdate(updatedTaskFields, task.taskId)
+            if(!success) return
             onClose()
         }
         finally {

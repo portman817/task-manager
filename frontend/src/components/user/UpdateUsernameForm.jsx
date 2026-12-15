@@ -1,7 +1,13 @@
 import {useState} from "react"
 
+/**
+ *
+ * @param props
+ * @param {string} props.currentUsername
+
+ */
 function UpdateUsernameForm({currentUsername, onUpdate, onClose, onLogout}) {
-    const [newUsername, setNewUserName] = useState("")
+    const [newUsername, setNewUserName] = useState(currentUsername)
     const [error, setError] = useState("")
     const [isSubmitting, setIsSubmitting] = useState(false)
     const handleSubmit = async (event) => {
