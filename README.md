@@ -192,26 +192,70 @@ The next development steps include completing the API layer refactoring, improvi
 
 ## Roadmap
 
-- [x] Backend REST API
+### Backend
+
+- [x] Spring Boot project setup with Maven
+- [x] PostgreSQL integration
+- [x] Entity and domain model implementation
+- [x] Repository layer with Spring Data JPA
+- [x] Service layer and business logic
+- [x] REST API controller implementation
+- [x] Request and response DTO implementation
+- [x] Entity-to-DTO mapping
+- [x] Request validation
+- [x] Global exception handling
+- [x] Spring Security configuration
 - [x] JWT authentication and authorization
+- [x] Role-based access control
 - [x] User registration and login
 - [x] User task management
 - [x] Current user profile management
-- [x] Admin panel
 - [x] Administrative user management
 - [x] Administrative task management
 - [x] Task reassignment
+- [x] OpenAPI and Swagger documentation
+- [x] Service layer testing
+- [ ] Backend dependency and security review
+
+### Frontend
+
+- [x] React application setup
+- [x] User registration and login forms
+- [x] Authentication and session management
+- [x] User task management interface
+- [x] Current user profile management interface
+- [x] Admin panel
+- [x] Administrative user management interface
+- [x] Administrative task management interface
+- [x] Task reassignment interface
+- [x] Client-side routing
+- [x] Role-based route protection
 - [x] Feature-based component organization
 - [x] Prevention of duplicate form submissions
 - [x] Component naming standardization
 - [x] API layer refactoring and standardization
 - [x] Separation of API calls from form components
 - [x] JSDoc documentation and type annotations
+- [x] App component refactoring
+- [x] Asynchronous effect cleanup
 - [x] React component refactoring
 - [ ] Improved error handling
 - [ ] Loading states and user feedback
 - [ ] UI/UX improvements
-- [ ] Backend dependency and security review
+
+### Infrastructure & Containerization
+
+- [x] Backend containerization with Docker
+- [x] PostgreSQL container setup
+- [x] Multi-container orchestration with Docker Compose
+- [x] Persistent database storage with Docker Volumes
+- [x] Environment-based configuration
+- [x] Database health checks
+- [x] Container startup dependency management
+
+### Integration & Finalization
+
+- [x] Frontend and backend integration
 - [ ] Dependency updates
 - [ ] Final integration testing
 
