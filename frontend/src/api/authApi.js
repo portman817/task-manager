@@ -6,18 +6,37 @@ const logIn = async (username, password)=>{
             password})
     })
     if (!response.ok) {
-        console.log("Login failed");
-        return {
-            ok: response.ok,
-            status: response.status,
-            data: null
+        try {
+            const data = await response.json()
+            console.log("Login failed");
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: data
+
+        }
+        }
+        catch{
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: {
+                    status: response.status,
+                    error: "HTTP_ERROR",
+                    message: "Login failed",
+                    details: null
+                }
+            }
         }
     }
     const data = await response.json()
     return {
         ok: response.ok,
         status: response.status,
-        data: data
+        data: data,
+        error: null
     }
 }
 const registerUser = async (username, password)=>{
@@ -27,17 +46,36 @@ const registerUser = async (username, password)=>{
         body: JSON.stringify({username, password})
     })
     if(!response.ok){
-        console.log("Register failed")
-        return {
-            ok: response.ok,
-            status: response.status,
-            data: null
+        try {
+            const data = await response.json()
+            console.log("Register failed");
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: data
+
+            }
+        }
+        catch {
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: {
+                    status: response.status,
+                    error: "HTTP_ERROR",
+                    message: "Register failed",
+                    details: null
+                }
+            }
         }
     }
      return {
         ok: response.ok,
         status: response.status,
-        data: null
+        data: null,
+         error: null
     }
 }
 export {logIn, registerUser}

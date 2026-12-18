@@ -158,15 +158,31 @@ const handleUpdateUsername = async (username)=>{
 const handleLogin = async (username, password) =>{
     try {
         const result = await logIn(username, password)
-        if(!result.ok) return false
+        if(!result.ok) {
+            return {
+                ok: result.ok,
+                error: result.error
+            }
+        }
         localStorage.setItem("token", result.data.token)
         setLoggedIn(true)
         setUserLoading(true)
-        return true
+        return {
+            ok: result.ok,
+            error: null
+        }
     }
     catch (error) {
         console.error("Login failed", error)
-        return false
+        return {
+            ok: false,
+            error: {
+                status: null,
+                error: "UNEXPECTED_ERROR",
+                message: "Login failed",
+                details: null
+            }
+        }
     }
 
 }
@@ -174,14 +190,27 @@ const handleRegister = async (username, password)=>{
     try {
         const result = await registerUser(username, password)
         if(!result.ok){
-            console.log("User register failed")
-            return false
+            return {
+                ok: result.ok,
+                error: result.error
+            }
         }
-        return true
+        return {
+            ok: result.ok,
+            error: null
+        }
     }
     catch (error){
         console.error("User register failed", error)
-        return false
+        return  {
+            ok: false,
+            error: {
+                status: null,
+                error: "UNEXPECTED_ERROR",
+                message: "Register failed",
+                details: null
+            }
+        }
     }
 }
 const handleDeleteTask = async (id)=>{
