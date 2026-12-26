@@ -138,14 +138,34 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
             const result = await deleteTask(id)
             if(result.status===401){
                 onLogout()
-                return false
+                return {
+                    ok: result.ok,
+                    error: result.error
+                }
+            }
+            if(!result.ok){
+                return {
+                    ok: result.ok,
+                    error: result.error
+                }
             }
 
-            return result.ok
+            return {
+                ok: result.ok,
+                error: null
+            }
         }
         catch (error) {
             console.error("Delete task by admin failed:", error)
-            return false
+            return {
+                ok: false,
+                error: {
+                    status: null,
+                    error: "UNEXPECTED_ERROR",
+                    message: "Deleting task failed",
+                    details: null
+                }
+            }
         }
     }
     const handleEditTask = async (taskData, id)=>{

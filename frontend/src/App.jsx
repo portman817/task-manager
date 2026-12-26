@@ -218,18 +218,34 @@ const handleDeleteTask = async (id)=>{
         const result = await deleteTask(id)
         if(result.status===401){
             handleLogout()
-            return false
+            return {
+                ok: result.ok,
+                error: result.error
+            }
         }
         if(!result.ok){
-            console.log("Delete task failed")
-            return false
+            return {
+                ok: result.ok,
+                error: result.error
+            }
         }
         setTasks(prev => prev.filter(task => task.taskId !==id))
-        return true
+        return {
+            ok: result.ok,
+            error: null
+        }
     }
     catch (error) {
-        console.error("Delete task failed", error)
-        return false
+        console.error("Deleting task failed", error)
+        return {
+            ok: false,
+            error: {
+                status: null,
+                error: "UNEXPECTED_ERROR",
+                message: "Deleting task failed",
+                details: null
+            }
+        }
     }
 
 }

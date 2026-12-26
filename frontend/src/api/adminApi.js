@@ -176,18 +176,33 @@ const deleteTask = async (id)=>{
         }
     })
     if(!response.ok){
-        console.log("Delete task failed")
-        return{
-            ok: response.ok,
-            status: response.status,
-            data: null
+        try {
+            const error = await response.json()
+            return{
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: error}
+        }
+        catch {
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: {
+                    status: response.status,
+                    error: "HTTP_ERROR",
+                    message: "Deleting task failed",
+                    details: null
+                }
+            }
         }
     }
-    return {
+    return{
         ok: response.ok,
         status: response.status,
-        data: null
-    }
+        data: null,
+        error: null}
 }
 const editTask = async (taskData, id)=>{
     console.log("Task ID:", id)

@@ -7,13 +7,13 @@ const logIn = async (username, password)=>{
     })
     if (!response.ok) {
         try {
-            const data = await response.json()
+            const error = await response.json()
             console.log("Login failed");
             return {
                 ok: response.ok,
                 status: response.status,
                 data: null,
-                error: data
+                error: error
 
         }
         }

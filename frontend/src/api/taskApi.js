@@ -36,16 +36,34 @@ const deleteTask = async (id)=>{
             Authorization: `Bearer ${token}`}
     })
     if(!response.ok){
-        console.log("Failed delete")
-        return{
-            ok: response.ok,
-            status: response.status,
-            data: null}
+        try {
+            const error = await response.json()
+            return{
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: error}
+        }
+        catch {
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: {
+                    status: response.status,
+                    error: "HTTP_ERROR",
+                    message: "Deleting task failed",
+                    details: null
+                }
+            }
+        }
+
     }
     return{
         ok: response.ok,
         status: response.status,
-        data: null}
+        data: null,
+        error: null}
 }
 const getTasks = async ()=>{
     const token = localStorage.getItem("token")
