@@ -29,6 +29,7 @@ function App() {
     const [currentUser, setCurrentUser]= useState(null)
     const [showRegisterForm, setShowRegisterForm] = useState(false)
     const [userLoading, setUserLoading] = useState(loggedIn)
+    const [tasksError, setTasksError] = useState("")
 
     const handleLogout = ()=>{
         setLoggedIn(false)
@@ -76,21 +77,26 @@ function App() {
         if (!loggedIn || location.pathname !== "/") return
         const loadTasks = async () => {
             try {
+                setTasksError("")
                 const result = await getTasks()
                 if(ignore) return
                 if (result.status === 401) {
                     handleLogout()
                     return
                 }
-
-                if (!result.ok) return
-
-
+                if (!result.ok){
+                    const message = result.error?.message ?? "Failed to load task"
+                    setTasksError(message)
+                    console.log(message)
+                    return
+                }
                 setTasks(result.data)
 
-            } catch (error) {
-                if(!ignore) console.error("Failed to load tasks:", error)
-
+            } catch (error)  {
+                if(!ignore){
+                    setTasksError("Failed to load task")
+                    console.log("Failed to load task: ", error)
+                }
             }
         }
         void loadTasks()

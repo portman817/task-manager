@@ -49,6 +49,7 @@ function UsersList({users, onDelete, onClose, currentId, onEdit, onChangePasswor
         const result = await onDeleteTask(id)
         if(!result.ok) return result
         setTasks(prev => prev.filter(task => task.taskId !==id))
+        return result
     }
     const handleEditTask = async (taskData, id) => {
         const data = await onEditTask(taskData, id)

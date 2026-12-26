@@ -147,17 +147,35 @@ const getTasks = async ()=>{
 
     })
     if(!response.ok){
-        console.log("Failed to load tasks")
-        return{
-            ok: response.ok,
-            status: response.status,
-            data: null}
+        try {
+            const error = await response.json()
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: error
+            }
+        }
+        catch {
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: {
+                    status: response.status,
+                    error: "HTTP_ERROR",
+                    message: "Load tasks failed",
+                    details: null
+                }
+            }
+        }
     }
     const data = await response.json()
     return {
         ok: response.ok,
         status: response.status,
-        data: data
+        data: data,
+        error: null
     }
 
 }
