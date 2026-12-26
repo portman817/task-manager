@@ -3,10 +3,9 @@ import {useEffect, useState} from 'react'
 import LoginForm from "./components/auth/LoginForm.jsx";
 import TaskItem from "./components/task/TaskItem.jsx";
 import AddTaskForm from "./components/task/AddTaskForm.jsx";
-import {deleteTask, getTasks, createTask, editTask} from "./api/taskApi.js";
 import RegisterForm from "./components/auth/RegisterForm.jsx";
 import Welcome from "./components/user/Welcome.jsx";
-import {currentUserChangePassword, currentUserUpdateUsername, getCurrentUser} from "./api/userApi.js";
+import {currentUserChangePassword, currentUserUpdateUsername, getCurrentUser, deleteTask, getTasks, editTask, createTask} from "./api/userApi.js";
 import {Routes, Route, Navigate, Link, useLocation} from "react-router-dom";
 import AdminPanel from "./pages/AdminPanel.jsx";
 import {logIn, registerUser} from "./api/authApi.js"
