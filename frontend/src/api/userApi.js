@@ -190,17 +190,36 @@ const createTask = async (taskData)=>{
         body: JSON.stringify(taskData)
     })
     if(!response.ok){
-        return{
-            ok: response.ok,
-            status: response.status,
-            data: null
+        try {
+            const error = await response.json()
+            return{
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: error
+            }
         }
+        catch {
+            return {
+                ok: response.ok,
+                status: response.status,
+                data: null,
+                error: {
+                    status: response.status,
+                    error: "HTTP_ERROR",
+                    message: "Creating task failed",
+                    details: null
+                }
+            }
+        }
+
     }
     const data = await response.json()
     return {
         ok: response.ok,
         status: response.status,
-        data: data
+        data: data,
+        error: null
     }
 
 }

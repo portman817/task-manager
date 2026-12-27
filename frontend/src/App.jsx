@@ -259,18 +259,34 @@ try {
     const result = await createTask(task)
     if(result.status === 401){
         handleLogout()
-        return false
+        return {
+            ok: result.ok,
+            error: result.error
+        }
     }
     if (!result.ok){
-        console.log("Task creating is failed")
-        return false
+        return {
+            ok: result.ok,
+            error: result.error
+        }
     }
     setTasks(prev=>[...prev, result.data])
-    return true
+    return {
+        ok: result.ok,
+        error: null
+    }
 }
 catch (error){
-    console.error("Task creating is failed", error)
-    return false
+    console.error("Creating task failed", error)
+    return {
+        ok: false,
+        error: {
+            status: null,
+            error: "UNEXPECTED_ERROR",
+            message: "Creating task failed",
+            details: null
+        }
+    }
 }
 
 }

@@ -6,6 +6,7 @@ function AddTaskForm({onSubmit, onClose, userId}){
     const [description, setDescription] = useState("")
     const [taskStatus, setTaskStatus] = useState("WARTET")
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [error, setError] = useState("")
     const handleCreateTask = async (event)=>{
         event.preventDefault()
         if(isSubmitting) return
@@ -15,9 +16,15 @@ function AddTaskForm({onSubmit, onClose, userId}){
             taskData.userId = userId
         }
         setIsSubmitting(true)
+        setError("")
         try{
-            const success = await onSubmit(taskData)
-            if(!success) return
+            const result = await onSubmit(taskData)
+            if(!result.ok) {
+                const message = result.error?.message ?? "Creating task failed"
+                setError(message)
+                console.log(message)
+                return
+            }
             onClose()
         }
         finally {

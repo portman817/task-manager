@@ -40,10 +40,18 @@ function UsersList({users, onDelete, onClose, currentId, onEdit, onChangePasswor
         setSelectedUserId(id)
     }
     const handleCreateTask = async (taskData)=>{
-        const data = await onCreateTask(taskData)
-        if (!data || typeof data !== "object") return false
-        setTasks(prev => [...prev, data])
-        return true
+        const result = await onCreateTask(taskData)
+        if(!result.ok){
+            return {
+                ok: result.ok,
+                error: result.error
+            }
+        }
+        setTasks(prev => [...prev, result.data])
+        return {
+            ok: result.ok,
+            error: null
+        }
     }
     const handleDeleteTask = async (id)=>{
         const result = await onDeleteTask(id)

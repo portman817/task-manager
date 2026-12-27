@@ -123,14 +123,37 @@ function AdminPanel({currentUserId, onLogout, currentUserRole}){
            const result = await createTask(taskData)
             if(result.status===401){
                 onLogout()
-                return null
+                return {
+                    ok: result.ok,
+                    data: null,
+                    error: result.error
+                }
             }
-            if(!result.ok) return null
-            return result.data
+            if(!result.ok) {
+                return {
+                    ok: result.ok,
+                    data: null,
+                    error: result.error
+                }
+            }
+            return {
+                ok: result.ok,
+                data: result.data,
+                error: null
+            }
         }
         catch (error) {
             console.error("Create task failed", error)
-            return null
+            return {
+                ok: false,
+                data: null,
+                error: {
+                    status: null,
+                    error: "UNEXPECTED_ERROR",
+                    message: "Creating task failed",
+                    details: null
+                }
+            }
         }
     }
     const handleDeleteTask = async (id)=>{
